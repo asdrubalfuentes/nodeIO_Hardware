@@ -1,4 +1,51 @@
-# nodeIO_Hardware — Nodo IO LoRa (Aysafi)
+<div align="center">
+
+# nodeIO_Hardware
+
+**Placa de E/S remota industrial para el Heltec WiFi LoRa 32 V3: diseño electrónico completo, listo para fabricar (esquema, PCB, BOM, Gerbers, 3D).**
+
+![EasyEDA](https://img.shields.io/badge/EasyEDA-Pro-1D6FDC) ![PCB](https://img.shields.io/badge/PCB-2%20capas%20%C2%B7%2090%C3%9756%20mm-2E7D32) ![I/O](https://img.shields.io/badge/I%2FO-4--20%20mA%20%C2%B7%20DI%20%C2%B7%20rel%C3%A9s-455A64) ![RS-485](https://img.shields.io/badge/RS--485-MAX485-607D8B)
+
+🇪🇸 **Español** · [🇬🇧 English](README.en.md)
+
+</div>
+
+<p align="center"><img src="3D_PCB1_2026-08-30.png" alt="nodeIO PCB 3D render" width="640"></p>
+
+## ✨ Lo más destacado
+
+- **4 entradas digitales** opto-aisladas, **4 entradas 4-20 mA**, **4 salidas de relé**, **RS-485** y fuente aislada 24 V → 5 V.
+- **Entregables de fabricación completos:** Gerbers + Excellon, BOM con códigos LCSC, Pick & Place para SMT y modelo 3D STEP.
+- **Manual de ingeniería** con descripción bloque por bloque, cálculos, procedimiento de bring-up y **22 mejoras priorizadas** para las revisiones B y C.
+- **Revisión de diseño honesta:** limitaciones conocidas documentadas con su impacto y su solución.
+
+## 🧩 Parte de un sistema completo
+
+Este repositorio es una pieza de la **plataforma de telemetría y control de pozos de AYSAFI**: E/S remotas por LoRa, pasarela Modbus, PLC Siemens LOGO! 9, HMI táctil y puente a la nube. Cada pieza vive en su propio repo y todas cumplen un mismo contrato de registros.
+
+```
+ Campo / Field                      Planta / Plant                         Nube / Cloud
+ ┌─────────────┐   LoRa 915 MHz   ┌───────────────┐  Modbus TCP  ┌──────────────┐
+ │ nodeIO  ×8  │ ───────────────► │ nodeIO_master │ ◄──────────► │ LOGO! 9 PLC  │
+ │ 4-20 mA, DI │                  │   (gateway)   │              │ / PLC-SIM    │
+ │ relés/relays│                  └──────┬────────┘              └──────────────┘
+ └─────────────┘                         │ Modbus TCP ──► miHMI / miHMI7
+                                         └ MQTT/TLS  ──► broker ──► SCADA / apps
+```
+
+| Repo | Rol |
+|---|---|
+| [nodeIO_Hardware](https://github.com/asdrubalfuentes/nodeIO_Hardware) | Placa electrónica (PCB) del nodo remoto **← este repo** |
+| [nodeIO](https://github.com/asdrubalfuentes/nodeIO) | Firmware del nodo remoto LoRa · 4 AI · 4 DI · 4 relés |
+| [nodeIO_master](https://github.com/asdrubalfuentes/nodeIO_master) | Pasarela LoRa ⇄ Modbus TCP/RTU + puente MQTT |
+| [orchetra](https://github.com/asdrubalfuentes/orchetra) | Contrato de registros, lógica del PLC y documentación del sistema |
+| [miHMI](https://github.com/asdrubalfuentes/miHMI) | HMI táctil 2,8" (ESP32 CYD, LVGL) |
+| [miHMI7](https://github.com/asdrubalfuentes/miHMI7) | HMI táctil 7" (ESP32-S3, LVGL) |
+| [modbusWEB](https://github.com/asdrubalfuentes/modbusWEB) | Herramienta web Modbus + simulador del PLC |
+
+---
+
+## 📘 Documentación técnica
 
 Placa portadora (*carrier*) de **E/S remota industrial** para el módulo
 **Heltec WiFi LoRa 32 V3** (SoC **ESP32‑S3FN8** + radio **Semtech SX1262**).
@@ -11,7 +58,7 @@ fabricación) del producto `NODE-IO-2405`.
 | **Esquema** | `SCH_Schematic1_2026-09-09.pdf` (creado 2026‑08‑29, actualizado 2026‑09‑08) |
 | **PCB / Gerbers** | `PCB1_2026-08-30` · 89,845 × 55,795 mm · 2 capas |
 | **EDA** | EasyEDA Pro / LCEDA Pro (proyecto `Remote_nodeIO_Hardware.eprj`) |
-| **Firmware** | [`nodeIO`](../../nodeIO) (nodo) · [`nodeIO_master`](../../nodeIO_master) (pasarela LoRa↔Modbus) |
+| **Firmware** | [`nodeIO`](https://github.com/asdrubalfuentes/nodeIO) (nodo) · [`nodeIO_master`](https://github.com/asdrubalfuentes/nodeIO_master) (pasarela LoRa↔Modbus) |
 | **Manual electrónico** | [`MANUAL_ELECTRONICO_nodeIO.md`](MANUAL_ELECTRONICO_nodeIO.md) — descripción bloque por bloque, cálculos, bring‑up y **22 mejoras priorizadas** |
 
 ---
@@ -127,9 +174,9 @@ Verifica que la **BOM del esquema y la del PCB cuadran** (misma cantidad y refer
 
 | Repo | Rol | Comparte con el hardware |
 |---|---|---|
-| [`nodeIO`](../../nodeIO) | Nodo/responder LoRa. Portal cautivo, protocolo `RD/WR/WP/PING`. | `src/io.{h,cpp}` = mapa de pines de esta placa |
-| [`nodeIO_master`](../../nodeIO_master) | Pasarela **LoRa ↔ Modbus** (TCP :502 / RTU RS‑485). | mismo `src/io.{h,cpp}` **byte a byte** |
-| `ORCHESTRATION/REGISTER_MAP.md` | Contrato del mapa Modbus (MAPA A) que publica el master | — |
+| [`nodeIO`](https://github.com/asdrubalfuentes/nodeIO) | Nodo/responder LoRa. Portal cautivo, protocolo `RD/WR/WP/PING`. | `src/io.{h,cpp}` = mapa de pines de esta placa |
+| [`nodeIO_master`](https://github.com/asdrubalfuentes/nodeIO_master) | Pasarela **LoRa ↔ Modbus** (TCP :502 / RTU RS‑485). | mismo `src/io.{h,cpp}` **byte a byte** |
+| [`orchetra/REGISTER_MAP.md`](https://github.com/asdrubalfuentes/orchetra/blob/main/REGISTER_MAP.md) | Contrato del mapa Modbus (MAPA A) que publica el master | — |
 
 **Contrato hardware ↔ firmware:** cualquier re‑mapa de pines en este diseño **debe**
 reflejarse en `nodeIO/src/io.h` **y** `nodeIO_master/src/io.h` (se mantienen idénticos a
@@ -224,3 +271,17 @@ Al modificar el hardware:
 
 Diseño propiedad de **Aysafi — Ingeniería y Tecnología**. Uso interno / bajo acuerdo.
 Contacto: <asdrubal@aysafi.com>.
+
+---
+
+## 👤 Autor
+
+**Asdrúbal José Fuentes** — fundador de **[AYSAFI · Ingeniería y Tecnología](https://aysafi.com)**, Coquimbo, Chile.
+
+Ingeniería de punta a punta: diseño electrónico, firmware embebido, comunicaciones industriales (Modbus, LoRa, MQTT) y software web para automatización, telemetría e IoT. Tecnología desarrollada desde regiones, con foco en soluciones eficientes y sustentables.
+
+📧 [asdrubal@aysafi.com](mailto:asdrubal@aysafi.com) · 🌐 [aysafi.com](https://aysafi.com) · 🗂️ [Más proyectos](https://github.com/asdrubalfuentes)
+
+> ¿Necesitas algo parecido para tu planta, condominio o proyecto? Escríbeme.
+
+<p align="center"><a href="https://aysafi.com"><img src="https://raw.githubusercontent.com/asdrubalfuentes/miHMI/main/assets/logos/src/LOGO%20AYSAFI%20-%20Horizontal.svg" alt="AYSAFI · Ingeniería y Tecnología" width="220"></a></p>

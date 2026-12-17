@@ -1,5 +1,7 @@
 # Manual electrónico — Nodo IO LoRa (Aysafi)
 
+> 🇬🇧 English version: [MANUAL_ELECTRONICO_nodeIO.en.md](MANUAL_ELECTRONICO_nodeIO.en.md)
+
 **Producto:** `Remote_nodeIO_Hardware` — placa portadora (*carrier*) para módulo **Heltec WiFi LoRa 32 V3**
 **Referencia de placa (serigrafía):** `NODE-IO-2405 · 4DI · 4AI · 4RO`
 **Versión de hardware:** V1.0 (esquema `Schematic1`, 2026‑09‑08 · Gerbers PCB1, 2026‑08‑30)
